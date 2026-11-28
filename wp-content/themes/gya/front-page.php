@@ -4,11 +4,9 @@ if (!defined('ABSPATH')) {
     exit;
 }
 
-$data = gya_get_landing_data();
 $page_id = get_queried_object_id();
 $upload_dir = wp_upload_dir();
 $upload_base = trailingslashit($upload_dir['baseurl']);
-$stats = gya_get_fixed_items_from_acf(isset($data['stats']) ? $data['stats'] : array(), 'gya_stat', array('value', 'label', 'icon'), 4, $page_id);
 $hero_slides = function_exists('gya_get_hero_slides_from_posts') ? gya_get_hero_slides_from_posts() : array();
 
 if (empty($hero_slides)) {
@@ -123,7 +121,7 @@ get_header();
         </div>
     </section>
 
-    <?php get_template_part('template-parts/stats', null, array('stats' => $stats)); ?>
+    <?php get_template_part('template-parts/stats'); ?>
 
     <?php get_template_part('template-parts/services', null, array('page_id' => $page_id, 'home_cards' => true)); ?>
 

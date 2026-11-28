@@ -10,12 +10,6 @@ if (!$weare_hero_image) {
     $weare_hero_image = get_the_post_thumbnail_url(get_queried_object_id(), 'full');
 }
 
-$stats = array(
-    array('value' => '+15', 'label' => 'Años de experiencia'),
-    array('value' => '+140', 'label' => 'Soluciones especializadas'),
-    array('value' => '+7', 'label' => 'Áreas de especialización'),
-    array('value' => '+40', 'label' => 'Especialistas y consultores'),
-);
 $specialties = array(
     array(
         'title' => 'Freight Forward',
@@ -68,7 +62,6 @@ get_header();
     </section>
 
     <?php get_template_part('template-parts/stats', null, array(
-        'stats' => $stats,
         'heading' => 'Una firma construida sobre experiencia y especialización.',
     )); ?>
 
