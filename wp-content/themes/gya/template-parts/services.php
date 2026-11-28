@@ -62,7 +62,10 @@ if ($services_query->have_posts()) {
     wp_reset_postdata();
 }
 if ($home_cards) {
-    get_template_part('template-parts/distinguish-posts', null, array('services' => $services));
+    get_template_part('template-parts/distinguish-posts', null, array(
+        'services' => $services,
+        'heading' => 'CONTENIDOS DESTACADOS',
+    ));
     return;
 }
 ?>
