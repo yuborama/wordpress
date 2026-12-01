@@ -31,6 +31,6 @@ if (!$relations_image) {
             <p><?php esc_html_e('G&A es una firma boutique que acompaña a empresas con claridad, experiencia y atención personalizada.', 'gya'); ?></p>
             <a class="gya-orange-button" href="<?php echo esc_url($relations['cta_url']); ?>"><?php esc_html_e('CONÓCENOS', 'gya'); ?> <span aria-hidden="true">→</span></a>
         </div>
-        <img src="<?php echo esc_url($relations_image); ?>" alt="Equipo de consultoría G&amp;A" loading="lazy">
+        <img src="<?php echo esc_url($relations_image); ?>" alt="<?php esc_attr_e('Equipo de consultoría G&A', 'gya'); ?>" loading="lazy">
     </div>
 </section>

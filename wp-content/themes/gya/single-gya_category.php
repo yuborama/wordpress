@@ -11,28 +11,13 @@ while (have_posts()) :
 
     $category_id = get_the_ID();
     $category_title = get_the_title();
-    $category_slug = get_post_field('post_name', $category_id);
     $category_description = gya_get_post_field_value('short_description', $category_id, '');
 
     if ($category_description === '') {
         $category_description = wp_trim_words(wp_strip_all_tags(gya_get_post_field_value('long_description', $category_id, '')), 28, '...');
     }
 
-    $upload_dir = wp_upload_dir();
-    $upload_base = trailingslashit($upload_dir['baseurl']) . '2026/07/';
-    $hero_fallbacks = array(
-        'fiscal-y-financiero' => $upload_base . 'cardservice1.jpg',
-        'legal' => $upload_base . 'BANNER-2.png',
-        'auditoria' => $upload_base . 'cardservice3.jpg',
-        'nominas' => $upload_base . 'office2.jpg',
-        'ept' => $upload_base . 'EPT.png',
-        't-i' => $upload_base . 'insightsCardTeam.jpg',
-    );
-    $hero_image = has_post_thumbnail($category_id) ? get_the_post_thumbnail_url($category_id, 'full') : '';
-
-    if (!$hero_image) {
-        $hero_image = isset($hero_fallbacks[$category_slug]) ? $hero_fallbacks[$category_slug] : $upload_base . 'BANNER-2.png';
-    }
+    $hero_image = gya_language_post_thumbnail_url($category_id, 'full');
 
     $subcategories_query = new WP_Query(
         array(
@@ -50,7 +35,9 @@ while (have_posts()) :
     ?>
     <main class="category-detail">
         <section class="category-detail-hero" aria-labelledby="category-title">
-            <div class="category-detail-hero__image" style="background-image:url('<?php echo esc_url($hero_image); ?>');"></div>
+            <?php if ($hero_image) : ?>
+                <div class="category-detail-hero__image" style="background-image:url('<?php echo esc_url($hero_image); ?>');"></div>
+            <?php endif; ?>
             <div class="shell category-detail-hero__inner">
                 <h1 id="category-title"><?php echo esc_html($category_title); ?></h1>
                 <?php if ($category_description !== '') : ?>
@@ -61,7 +48,7 @@ while (have_posts()) :
 
         <section class="category-detail-solutions" aria-labelledby="solutions-title">
             <div class="shell">
-                <h2 class="category-detail-eyebrow" id="solutions-title">SOLUCIONES</h2>
+                <h2 class="category-detail-eyebrow" id="solutions-title"><?php esc_html_e('SOLUCIONES', 'gya'); ?></h2>
                 <?php if ($subcategories_query->have_posts()) : ?>
                     <div class="category-detail-solutions-grid">
                         <?php while ($subcategories_query->have_posts()) : ?>
@@ -81,7 +68,7 @@ while (have_posts()) :
                     </div>
                     <?php wp_reset_postdata(); ?>
                 <?php else : ?>
-                    <p class="category-detail-empty">No hay soluciones publicadas para esta área.</p>
+                    <p class="category-detail-empty"><?php esc_html_e('No hay soluciones publicadas para esta área.', 'gya'); ?></p>
                 <?php endif; ?>
             </div>
         </section>

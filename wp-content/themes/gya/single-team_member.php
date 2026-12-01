@@ -24,8 +24,8 @@ while (have_posts()) :
         $image_url = $image;
     }
 
-    if (!$image_url && has_post_thumbnail($member_id)) {
-        $image_url = get_the_post_thumbnail_url($member_id, 'full');
+    if (!$image_url) {
+        $image_url = gya_language_post_thumbnail_url($member_id, 'full');
     }
 
     $contact_email = sanitize_email(get_option('gya_email_to', ''));
@@ -52,9 +52,12 @@ while (have_posts()) :
                         <p class="team-detail-position"><?php echo esc_html($position); ?></p>
                     <?php endif; ?>
 
-                    <div class="team-detail-actions" aria-label="Datos de contacto">
+                    <div class="team-detail-actions" aria-label="<?php esc_attr_e('Datos de contacto', 'gya'); ?>">
                         <?php if ($contact_email) : ?>
-                            <a class="team-detail-action" href="mailto:<?php echo esc_attr($contact_email); ?>" aria-label="Enviar correo a <?php echo esc_attr($name); ?>">
+                            <a class="team-detail-action" href="mailto:<?php echo esc_attr($contact_email); ?>" aria-label="<?php
+                                /* translators: %s: Team member name. */
+                                echo esc_attr(sprintf(__('Enviar correo a %s', 'gya'), $name));
+                            ?>">
                         <?php else : ?>
                             <span class="team-detail-action" aria-hidden="true">
                         <?php endif; ?>

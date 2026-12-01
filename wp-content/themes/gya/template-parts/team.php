@@ -34,8 +34,8 @@ if ($team_query->have_posts()) {
             $image_url = $image;
         }
 
-        if (!$image_url && has_post_thumbnail($member_id)) {
-            $image_url = get_the_post_thumbnail_url($member_id, 'large');
+        if (!$image_url) {
+            $image_url = gya_language_post_thumbnail_url($member_id, 'large');
         }
 
         $member_categories = wp_get_post_terms($member_id, 'team_category', array('fields' => 'slugs'));
@@ -54,14 +54,14 @@ if ($team_query->have_posts()) {
 }
 
 $team_groups = array(
-    'socios' => 'SOCIOS',
-    'directores' => 'DIRECTORES',
-    'gerentes' => 'GERENTES',
-    'colaboradores' => 'COLABORADORES',
+    'socios' => __('SOCIOS', 'gya'),
+    'directores' => __('DIRECTORES', 'gya'),
+    'gerentes' => __('GERENTES', 'gya'),
+    'colaboradores' => __('COLABORADORES', 'gya'),
 );
 ?>
 <div class="team-directory" data-team-directory data-active-group="gerentes">
-    <div class="team-directory__filters" role="tablist" aria-label="Filtrar equipo por puesto">
+    <div class="team-directory__filters" role="tablist" aria-label="<?php esc_attr_e('Filtrar equipo por puesto', 'gya'); ?>">
         <?php foreach ($team_groups as $group_key => $group_label) : ?>
             <button
                 class="team-directory__filter <?php echo $group_key === 'gerentes' ? 'is-active' : ''; ?>"
@@ -99,8 +99,8 @@ $team_groups = array(
                 </a>
             <?php endforeach; ?>
         </div>
-        <p class="team-directory__empty" data-team-empty hidden>No hay integrantes publicados en esta categoría.</p>
+        <p class="team-directory__empty" data-team-empty hidden><?php esc_html_e('No hay integrantes publicados en esta categoría.', 'gya'); ?></p>
     <?php else : ?>
-        <p class="team-directory__empty">No hay miembros del equipo publicados.</p>
+        <p class="team-directory__empty"><?php esc_html_e('No hay miembros del equipo publicados.', 'gya'); ?></p>
     <?php endif; ?>
 </div>

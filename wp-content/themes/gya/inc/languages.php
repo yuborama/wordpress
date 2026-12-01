@@ -38,6 +38,60 @@ function gya_language_front_page_id()
     return $page_id;
 }
 
+function gya_language_navigation_data()
+{
+    if (!function_exists('pll_the_languages') || !($current = pll_current_language())) {
+        return array();
+    }
+
+    $languages = pll_the_languages(array('raw' => true, 'hide_if_empty' => false));
+    if (count($languages) < 2) {
+        return array();
+    }
+
+    $home_urls = array();
+    $has_alternate = false;
+    foreach ($languages as $slug => $language) {
+        $home_urls[$slug] = pll_home_url($slug);
+        if ($slug !== $current && !$language['no_translation']) {
+            $has_alternate = true;
+        }
+    }
+
+    $links = array($home_urls);
+    foreach (array('weare', 'contact', 'areas', 'team', 'acceso', 'aviso-de-privacidad', 'cookies') as $path) {
+        $page = get_page_by_path($path);
+        if (!$page) {
+            continue;
+        }
+
+        $urls = array();
+        foreach (pll_get_post_translations($page->ID) as $slug => $id) {
+            if (isset($languages[$slug]) && get_post_status($id) === 'publish') {
+                $urls[$slug] = get_permalink($id);
+            }
+        }
+        if (count($urls) > 1) {
+            $links[] = $urls;
+        }
+    }
+
+    // Polylang prefixes the archive permalink using the same directory as the homepage.
+    $archive = get_post_type_archive_link('insights');
+    if ($archive && isset($home_urls[$current]) && str_starts_with($archive, $home_urls[$current]) && $archive !== $home_urls[$current]) {
+        $archive_path = substr($archive, strlen($home_urls[$current]));
+        $links[] = array_map(function ($home) use ($archive_path) {
+            return trailingslashit($home) . $archive_path;
+        }, $home_urls);
+    }
+
+    return array(
+        'current' => $current,
+        'rememberCurrent' => $current !== pll_default_language() || $has_alternate || is_front_page(),
+        'links' => $links,
+    );
+}
+
 function gya_language_post_thumbnail_url($post_id, $size)
 {
     $image = get_the_post_thumbnail_url($post_id, $size);
@@ -68,7 +122,7 @@ function gya_language_switcher()
         return;
     }
 
-    $languages = pll_the_languages(array('raw' => 1, 'hide_empty' => 0));
+    $languages = pll_the_languages(array('raw' => true, 'hide_if_empty' => false));
     if (count((array) $languages) < 2) {
         return;
     }

@@ -37,7 +37,7 @@ $image_url = get_template_directory_uri() . '/assets/images/iso/' . $banner['ima
             <div class="iso-banner__copy">
                 <h2><?php echo wp_kses($highlighted_title, array('span' => array())); ?></h2>
                 <p><?php echo esc_html($banner['body']); ?></p>
-                <a class="primary-button iso-banner__button" href="<?php echo esc_url(home_url('/weare/')); ?>">
+                <a class="primary-button iso-banner__button" href="<?php echo esc_url(gya_language_page_url('weare')); ?>">
                     Conoce mas sobre G&A <span>&rsaquo;</span>
                 </a>
             </div>

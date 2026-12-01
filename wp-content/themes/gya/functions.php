@@ -497,7 +497,7 @@ function gya_is_team_page_request()
 
     $request = isset($wp->request) ? trim((string) $wp->request, '/') : '';
 
-    return is_page('team') || $request === 'team';
+    return is_page('team') || is_page_template('page-team.php') || $request === 'team';
 }
 
 function gya_is_weare_page_request()
@@ -506,7 +506,7 @@ function gya_is_weare_page_request()
 
     $request = isset($wp->request) ? trim((string) $wp->request, '/') : '';
 
-    return is_page('weare') || $request === 'weare';
+    return is_page('weare') || is_page_template('page-weare.php') || $request === 'weare';
 }
 
 function gya_is_contact_page_request()
@@ -524,7 +524,7 @@ function gya_is_areas_page_request()
 
     $request = isset($wp->request) ? trim((string) $wp->request, '/') : '';
 
-    return is_page('areas') || $request === 'areas';
+    return is_page('areas') || is_page_template('page-areas.php') || $request === 'areas';
 }
 
 function gya_is_privacy_page_request()
@@ -774,6 +774,14 @@ function gya_enqueue_assets()
             'carouselAutoplayMs' => function_exists('gya_get_duration_ms') ? gya_get_duration_ms('gya_carousel_duration_seconds', 10) : 10000,
         )
     );
+
+    $language_navigation = gya_language_navigation_data();
+    if ($language_navigation) {
+        wp_add_inline_script('gya-main-script', 'window.gyaLanguageNavigation = ' . wp_json_encode(
+            $language_navigation,
+            JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT
+        ) . ';', 'before');
+    }
 
     if (gya_is_contact_page_request()) {
         wp_enqueue_script(

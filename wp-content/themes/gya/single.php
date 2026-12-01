@@ -15,6 +15,9 @@ get_header();
                 <?php if (has_post_thumbnail()) : ?>
                     <div class="blog-post-thumbnail"><?php the_post_thumbnail('large'); ?></div>
                 <?php endif; ?>
+                <?php if (is_singular('gya_subcategory') && ($description = gya_get_post_field_value('description', get_the_ID(), '')) !== '') : ?>
+                    <p><?php echo esc_html($description); ?></p>
+                <?php endif; ?>
                 <?php the_content(); ?>
             </article>
         <?php endwhile; ?>

@@ -1,4 +1,78 @@
 (function () {
+  var navigation = window.gyaLanguageNavigation;
+  if (!navigation) return;
+
+  var storageKey = 'gya-navigation-language';
+  var languageSwitch = document.querySelector('.gya-language-switcher');
+  var translationsByPath = new Map();
+
+  function pathKey(url) {
+    return url.origin + url.pathname.replace(/\/$/, '');
+  }
+
+  navigation.links.forEach(function (translations) {
+    Object.values(translations).forEach(function (url) {
+      var address = new URL(url, document.baseURI);
+      if (!address.search) translationsByPath.set(pathKey(address), translations);
+    });
+  });
+
+  function rememberLanguage(language) {
+    try {
+      window.sessionStorage.setItem(storageKey, language);
+    } catch (error) {
+      return;
+    }
+  }
+
+  function applyLanguage() {
+    if (navigation.rememberCurrent) rememberLanguage(navigation.current);
+
+    var preferred;
+    try {
+      preferred = window.sessionStorage.getItem(storageKey);
+    } catch (error) {
+      return;
+    }
+    if (!preferred) return;
+
+    document.querySelectorAll('a[href]').forEach(function (link) {
+      var href = link.getAttribute('href');
+      if (!href || href[0] === '#' || href[0] === '?' || link.hasAttribute('download') ||
+          (languageSwitch && languageSwitch.contains(link))) return;
+
+      var current;
+      try {
+        current = new URL(link.href);
+      } catch (error) {
+        return;
+      }
+      var translations = translationsByPath.get(pathKey(current));
+      if (!translations || !Object.hasOwn(translations, preferred)) return;
+
+      var destination = new URL(translations[preferred], document.baseURI);
+      destination.search = current.search;
+      destination.hash = current.hash;
+      if (destination.href !== current.href) link.href = destination.href;
+    });
+  }
+
+  if (languageSwitch) {
+    languageSwitch.addEventListener('click', function (event) {
+      var link = event.target.closest('a[hreflang]');
+      if (link && !event.ctrlKey && !event.metaKey && !event.shiftKey && !event.altKey) {
+        rememberLanguage(link.hreflang);
+      }
+    });
+  }
+
+  applyLanguage();
+  window.addEventListener('pageshow', function (event) {
+    if (event.persisted) applyLanguage();
+  });
+})();
+
+(function () {
   var heroSection = document.querySelector('.hero-section');
   if (!heroSection) return;
 
