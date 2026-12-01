@@ -12,7 +12,7 @@ $relations = wp_parse_args(
         'inner_class' => 'gya-design-shell gya-relations__grid',
         'copy_class' => 'gya-relations__copy',
         'title_id' => 'relations-title',
-        'cta_url' => home_url('/contact/'),
+        'cta_url' => gya_language_page_url('contact'),
     )
 );
 
@@ -27,9 +27,9 @@ if (!$relations_image) {
 <section class="<?php echo esc_attr($relations['section_class']); ?>"<?php echo $relations['section_id'] !== '' ? ' id="' . esc_attr($relations['section_id']) . '"' : ''; ?> aria-labelledby="<?php echo esc_attr($relations['title_id']); ?>">
     <div class="<?php echo esc_attr($relations['inner_class']); ?>">
         <div<?php echo $relations['copy_class'] !== '' ? ' class="' . esc_attr($relations['copy_class']) . '"' : ''; ?>>
-            <h2 id="<?php echo esc_attr($relations['title_id']); ?>">Más que servicios, construimos relaciones.</h2>
-            <p>G&amp;A es una firma boutique que acompaña a empresas con claridad, experiencia y atención personalizada.</p>
-            <a class="gya-orange-button" href="<?php echo esc_url($relations['cta_url']); ?>">CONÓCENOS <span aria-hidden="true">→</span></a>
+            <h2 id="<?php echo esc_attr($relations['title_id']); ?>"><?php esc_html_e('Más que servicios, construimos relaciones.', 'gya'); ?></h2>
+            <p><?php esc_html_e('G&A es una firma boutique que acompaña a empresas con claridad, experiencia y atención personalizada.', 'gya'); ?></p>
+            <a class="gya-orange-button" href="<?php echo esc_url($relations['cta_url']); ?>"><?php esc_html_e('CONÓCENOS', 'gya'); ?> <span aria-hidden="true">→</span></a>
         </div>
         <img src="<?php echo esc_url($relations_image); ?>" alt="Equipo de consultoría G&amp;A" loading="lazy">
     </div>

@@ -38,22 +38,26 @@ function gya_register_hero_slide_post_type() {
 }
 add_action('init', 'gya_register_hero_slide_post_type');
 
-function gya_get_hero_slides_from_posts() {
-    $query = new WP_Query(
-        array(
-            'post_type' => 'hero_slide',
-            'posts_per_page' => -1,
-            'orderby' => 'menu_order',
-            'order' => 'ASC',
-            'meta_query' => array(
-                array(
-                    'key' => 'hero_is_active',
-                    'value' => '1',
-                    'compare' => '=',
-                ),
+function gya_get_hero_slides_from_posts($language = '') {
+    $query_args = array(
+        'post_type' => 'hero_slide',
+        'posts_per_page' => -1,
+        'orderby' => 'menu_order',
+        'order' => 'ASC',
+        'meta_query' => array(
+            array(
+                'key' => 'hero_is_active',
+                'value' => '1',
+                'compare' => '=',
             ),
-        )
+        ),
     );
+
+    if ($language !== '') {
+        $query_args['lang'] = $language;
+        $query_args['post_status'] = 'publish';
+    }
+    $query = new WP_Query($query_args);
 
     if (!$query->have_posts()) {
         return array();
@@ -65,7 +69,7 @@ function gya_get_hero_slides_from_posts() {
         $query->the_post();
 
         $post_id = get_the_ID();
-        $image_url = get_the_post_thumbnail_url($post_id, 'full');
+        $image_url = gya_language_post_thumbnail_url($post_id, 'full');
 
         $slides[] = array(
             'eyebrow' => gya_get_post_field_value('hero_tag', $post_id),

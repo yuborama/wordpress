@@ -4,7 +4,7 @@ if (!defined('ABSPATH')) {
 }
 $services = isset($args['services']) ? $args['services'] : array();
 $section_id = isset($args['section_id']) ? $args['section_id'] : 'lo-que-nos-distingue';
-$heading = isset($args['heading']) ? $args['heading'] : 'LO QUE NOS DISTINGUE';
+$heading = isset($args['heading']) ? $args['heading'] : __('LO QUE NOS DISTINGUE', 'gya');
 $track_id = $section_id . '-track';
 $title_id = $section_id . '-title';
 ?>
@@ -13,7 +13,7 @@ $title_id = $section_id . '-title';
         <h2 id="<?php echo esc_attr($title_id); ?>"><?php echo esc_html($heading); ?></h2>
         <?php if ($services) : ?>
             <div class="gya-posts__carousel">
-                <button class="gya-posts__prev" type="button" aria-label="Artículos anteriores" aria-controls="<?php echo esc_attr($track_id); ?>"><img src="<?php echo esc_url(get_template_directory_uri() . '/assets/images/icons/arrow.svg'); ?>" alt=""></button>
+                <button class="gya-posts__prev" type="button" aria-label="<?php esc_attr_e('Artículos anteriores', 'gya'); ?>" aria-controls="<?php echo esc_attr($track_id); ?>"><img src="<?php echo esc_url(get_template_directory_uri() . '/assets/images/icons/arrow.svg'); ?>" alt=""></button>
                 <div class="gya-posts__track" id="<?php echo esc_attr($track_id); ?>" tabindex="0" aria-label="<?php echo esc_attr($heading); ?>">
                     <?php foreach ($services as $service) : ?>
                         <article class="gya-posts__card">
@@ -40,10 +40,10 @@ $title_id = $section_id . '-title';
                         </article>
                     <?php endforeach; ?>
                 </div>
-                <button class="gya-posts__next" type="button" aria-label="Artículos siguientes" aria-controls="<?php echo esc_attr($track_id); ?>"><img src="<?php echo esc_url(get_template_directory_uri() . '/assets/images/icons/arrow.svg'); ?>" alt=""></button>
+                <button class="gya-posts__next" type="button" aria-label="<?php esc_attr_e('Artículos siguientes', 'gya'); ?>" aria-controls="<?php echo esc_attr($track_id); ?>"><img src="<?php echo esc_url(get_template_directory_uri() . '/assets/images/icons/arrow.svg'); ?>" alt=""></button>
             </div>
         <?php else : ?>
-            <p>Próximamente publicaremos nuevos artículos.</p>
+            <p><?php esc_html_e('Próximamente publicaremos nuevos artículos.', 'gya'); ?></p>
         <?php endif; ?>
     </div>
 </section>

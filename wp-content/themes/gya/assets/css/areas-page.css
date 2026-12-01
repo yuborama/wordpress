@@ -91,6 +91,26 @@ body.gya-redesign-page .header-social a {
   height: 17px;
 }
 
+body.gya-redesign-page .header-social .gya-language-switcher {
+  display: inline-flex;
+  gap: 0.35rem;
+  white-space: nowrap;
+}
+
+body.gya-redesign-page .header-social .gya-language-switcher a {
+  width: auto;
+  height: auto;
+  padding: 0.3rem 0.15rem;
+  color: inherit;
+  font-size: 0.75rem;
+}
+
+.gya-language-switcher [aria-current="true"] {
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
 body.gya-redesign-page .header-social img,
 body.gya-redesign-page .mobile-menu-social img,
 body.gya-redesign-page .footer-social img {
@@ -458,6 +478,10 @@ body.admin-bar.gya-redesign-page .mobile-menu-panel {
   body.gya-redesign-page .header-social a {
     width: 15px;
     height: 15px;
+  }
+
+  body.gya-redesign-page .header-social:has(.gya-language-switcher) > a:not(.header-access) {
+    display: none;
   }
 
   body.gya-redesign-page .mobile-menu-panel {

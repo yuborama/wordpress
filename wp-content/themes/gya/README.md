@@ -18,6 +18,13 @@ Tema personalizado para migrar la landing de React a WordPress.
 2. Activar **GYA Theme**.
 3. Ir a Ajustes > Lectura y definir portada estatica.
 
+## Español e inglés
+
+- Activa Polylang y configura Español de México como idioma predeterminado e Inglés de Estados Unidos como segundo idioma.
+- En las opciones de URL de Polylang, usa directorios, oculta el código del idioma predeterminado y usa el código del idioma como URL de la portada traducida.
+- Vincula las dos portadas estáticas. Vincula también las dos páginas de Contacto y asigna la plantilla **GYA Contact** a la versión inglesa. En la instalación local se usa el slug `contact-us` para la traducción.
+- Edita los campos ACF de cada portada en su página correspondiente. Los textos de la interfaz en inglés están en `languages/en_US.l10n.php`.
+
 ## Menus
 
 - Crear y asignar menu a la ubicacion **Menu principal**.

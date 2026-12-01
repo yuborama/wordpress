@@ -24,7 +24,7 @@
       submit.disabled = true;
     }
 
-    setMessage('Enviando...', '');
+    setMessage(window.gyaContactForm.sending, '');
 
     fetch(window.gyaContactForm.ajaxUrl, {
       method: 'POST',
@@ -36,16 +36,16 @@
       })
       .then(function (result) {
         if (!result || !result.success) {
-          setMessage(result && result.data && result.data.message ? result.data.message : 'No se pudo enviar el formulario.', 'error');
+          setMessage(result && result.data && result.data.message ? result.data.message : window.gyaContactForm.failure, 'error');
           return;
         }
 
         form.reset();
 
-        setMessage(result.data && result.data.message ? result.data.message : 'Tu solicitud fue enviada correctamente.', 'success');
+        setMessage(result.data && result.data.message ? result.data.message : window.gyaContactForm.success, 'success');
       })
       .catch(function () {
-        setMessage('Ocurrió un error. Intenta nuevamente.', 'error');
+        setMessage(window.gyaContactForm.networkError, 'error');
       })
       .finally(function () {
         if (submit) {

@@ -1,4 +1,8 @@
 <?php
+/**
+ * Template Name: GYA Contact
+ * Template Post Type: page
+ */
 
 if (!defined('ABSPATH')) {
     exit;
@@ -10,7 +14,19 @@ $areas = get_posts(array(
     'posts_per_page' => -1,
     'orderby' => 'title',
     'order' => 'ASC',
+    'suppress_filters' => false,
 ));
+$area_names = array_map('get_the_title', $areas);
+if (!$area_names && function_exists('pll_current_language') && pll_current_language() === 'en') {
+    $area_names = array(
+        __('Fiscal y Financiero', 'gya'),
+        __('Legal', 'gya'),
+        __('Auditoría', 'gya'),
+        __('Nóminas', 'gya'),
+        __('EPT', 'gya'),
+        __('T.I.', 'gya'),
+    );
+}
 
 $upload_dir = wp_upload_dir();
 $contact_image_id = absint(get_option('gya_contact_image_id', 0));
@@ -31,22 +47,33 @@ get_header();
         <div class="contact-layout">
             <div class="contact-copy">
                 <header class="contact-heading">
-                    <h1 id="contact-title">CONTACTO</h1>
-                    <p>Cuéntanos brevemente qué necesitas y un especialista de G&amp;A te contactará para orientarte.</p>
+                    <h1 id="contact-title"><?php esc_html_e('CONTACTO', 'gya'); ?></h1>
+                    <p><?php esc_html_e('Cuéntanos brevemente qué necesitas y un especialista de G&A te contactará para orientarte.', 'gya'); ?></p>
                 </header>
 
                 <form id="gya-contact-form" class="contact-form" novalidate>
                     <?php wp_nonce_field('gya_contact_form', 'gya_contact_nonce'); ?>
-                    <label><span>Área de interés</span><select name="area"><option value="">Área de interés</option><?php foreach ($areas as $area) : ?><option value="<?php echo esc_attr(get_the_title($area)); ?>"><?php echo esc_html(get_the_title($area)); ?></option><?php endforeach; ?></select></label>
-                    <label><span>Nombre completo*</span><input type="text" name="name" placeholder="Nombre completo*" autocomplete="name" required></label>
-                    <label><span>Puesto*</span><input type="text" name="position" placeholder="Puesto*" autocomplete="organization-title" required></label>
-                    <label><span>Correo electrónico*</span><input type="email" name="email" placeholder="Correo electrónico*" autocomplete="email" required></label>
-                    <label><span>Teléfono / WhatsApp</span><input type="tel" name="phone" placeholder="Teléfono / WhatsApp" autocomplete="tel"></label>
-                    <label><span>Compañía / Organización*</span><input type="text" name="company" placeholder="Compañía / Organización*" autocomplete="organization" required></label>
+                    <?php if (function_exists('pll_current_language') && pll_current_language()) : ?>
+                        <input type="hidden" name="lang" value="<?php echo esc_attr(pll_current_language()); ?>">
+                    <?php endif; ?>
+                    <label>
+                        <span><?php esc_html_e('Área de interés', 'gya'); ?></span>
+                        <select name="area">
+                            <option value=""><?php esc_html_e('Área de interés', 'gya'); ?></option>
+                            <?php foreach ($area_names as $area_name) : ?>
+                                <option value="<?php echo esc_attr($area_name); ?>"><?php echo esc_html($area_name); ?></option>
+                            <?php endforeach; ?>
+                        </select>
+                    </label>
+                    <label><span><?php esc_html_e('Nombre completo*', 'gya'); ?></span><input type="text" name="name" placeholder="<?php esc_attr_e('Nombre completo*', 'gya'); ?>" autocomplete="name" required></label>
+                    <label><span><?php esc_html_e('Puesto*', 'gya'); ?></span><input type="text" name="position" placeholder="<?php esc_attr_e('Puesto*', 'gya'); ?>" autocomplete="organization-title" required></label>
+                    <label><span><?php esc_html_e('Correo electrónico*', 'gya'); ?></span><input type="email" name="email" placeholder="<?php esc_attr_e('Correo electrónico*', 'gya'); ?>" autocomplete="email" required></label>
+                    <label><span><?php esc_html_e('Teléfono / WhatsApp', 'gya'); ?></span><input type="tel" name="phone" placeholder="<?php esc_attr_e('Teléfono / WhatsApp', 'gya'); ?>" autocomplete="tel"></label>
+                    <label><span><?php esc_html_e('Compañía / Organización*', 'gya'); ?></span><input type="text" name="company" placeholder="<?php esc_attr_e('Compañía / Organización*', 'gya'); ?>" autocomplete="organization" required></label>
 
-                    <label><span>Describe tu necesidad</span><textarea name="message" placeholder="Describe tu necesidad" required></textarea></label>
+                    <label><span><?php esc_html_e('Describe tu necesidad', 'gya'); ?></span><textarea name="message" placeholder="<?php esc_attr_e('Describe tu necesidad', 'gya'); ?>" required></textarea></label>
 
-                    <button class="contact-submit" type="submit"><span>Enviar</span><span class="contact-submit__arrow" aria-hidden="true">→</span></button>
+                    <button class="contact-submit" type="submit"><span><?php esc_html_e('Enviar', 'gya'); ?></span><span class="contact-submit__arrow" aria-hidden="true">→</span></button>
                     <p class="contact-message" id="gya-contact-message" role="status" aria-live="polite"></p>
                 </form>
             </div>
@@ -59,9 +86,9 @@ get_header();
 
     <section class="contact-facilities" aria-labelledby="facilities-title">
         <div class="shell">
-            <h2 id="facilities-title">NUESTRAS INSTALACIONES</h2>
+            <h2 id="facilities-title"><?php esc_html_e('NUESTRAS INSTALACIONES', 'gya'); ?></h2>
             <div class="contact-facilities__grid">
-                <img src="<?php echo esc_url($building_image); ?>" alt="Edificio de las oficinas de G&amp;A">
+                <img src="<?php echo esc_url($building_image); ?>" alt="<?php esc_attr_e('Edificio de las oficinas de G&A', 'gya'); ?>">
                 <address class="contact-address">
                     <p><?php echo esc_html($address); ?></p>
                     <a href="tel:<?php echo esc_attr($phone_href); ?>"><?php echo esc_html($phone); ?></a>

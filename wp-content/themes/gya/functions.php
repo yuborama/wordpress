@@ -6,6 +6,7 @@ if (!defined('ABSPATH')) {
 
 require_once get_template_directory() . '/inc/site-data.php';
 require_once get_template_directory() . '/inc/theme-helpers.php';
+require_once get_template_directory() . '/inc/languages.php';
 require_once get_template_directory() . '/inc/platform-access.php';
 require_once get_template_directory() . '/inc/virtual-pages.php';
 require_once get_template_directory() . '/inc/hero-slides.php';
@@ -17,6 +18,7 @@ require_once get_template_directory() . '/inc/gya-contact-form.php';
 
 function gya_theme_setup()
 {
+    load_theme_textdomain('gya', get_template_directory() . '/languages');
     add_theme_support('title-tag');
     add_theme_support('post-thumbnails');
     add_theme_support('menus');
@@ -513,7 +515,7 @@ function gya_is_contact_page_request()
 
     $request = isset($wp->request) ? trim((string) $wp->request, '/') : '';
 
-    return is_page('contact') || $request === 'contact';
+    return is_page('contact') || is_page_template('page-contact.php') || $request === 'contact';
 }
 
 function gya_is_areas_page_request()
@@ -787,6 +789,10 @@ function gya_enqueue_assets()
             'gyaContactForm',
             array(
                 'ajaxUrl' => admin_url('admin-ajax.php'),
+                'sending' => __('Enviando...', 'gya'),
+                'failure' => __('No se pudo enviar el formulario.', 'gya'),
+                'success' => __('Tu solicitud fue enviada correctamente.', 'gya'),
+                'networkError' => __('Ocurrió un error. Intenta nuevamente.', 'gya'),
             )
         );
     }

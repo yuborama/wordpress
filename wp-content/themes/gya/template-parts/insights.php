@@ -72,7 +72,7 @@ if ($home_cards) {
     get_template_part('template-parts/distinguish-posts', null, array(
         'services' => $insights,
         'section_id' => 'insights',
-        'heading' => 'CONTENIDOS',
+        'heading' => __('CONTENIDOS', 'gya'),
     ));
     return;
 }

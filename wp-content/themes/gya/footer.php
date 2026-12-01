@@ -1,17 +1,17 @@
 <?php
-$front_page_id = (int) get_option('page_on_front');
+$front_page_id = gya_language_front_page_id();
 $footer_legal_links = array(
     array(
-        'text' => gya_get_field_value('gya_footer_legal_2_text', 'Aviso de privacidad', $front_page_id),
+        'text' => gya_get_field_value('gya_footer_legal_2_text', __('Aviso de privacidad', 'gya'), $front_page_id),
         'url' => gya_get_field_value('gya_footer_legal_2_url', '#privacidad', $front_page_id),
     ),
     array(
-        'text' => gya_get_field_value('gya_footer_legal_3_text', 'Aviso de manejo de cookies', $front_page_id),
+        'text' => gya_get_field_value('gya_footer_legal_3_text', __('Aviso de manejo de cookies', 'gya'), $front_page_id),
         'url' => gya_get_field_value('gya_footer_legal_3_url', '#cookies', $front_page_id),
     ),
 );
-$footer_text_1 = gya_get_field_value('gya_footer_text_1', 'G&A Gómez y Asociados (G&A) es una firma especializada en servicios fiscales, legales, financieros y de consultoría empresarial. La prestación de servicios se realiza conforme a la naturaleza y alcance de cada proyecto, bajo criterios de independencia profesional y cumplimiento normativo.', $front_page_id);
-$footer_text_2 = gya_get_field_value('gya_footer_text_2', 'La información publicada en este sitio tiene carácter informativo y no representa una opinión profesional definitiva ni sustituye asesoría especializada para casos concretos.', $front_page_id);
+$footer_text_1 = gya_get_field_value('gya_footer_text_1', __('G&A Gómez y Asociados (G&A) es una firma especializada en servicios fiscales, legales, financieros y de consultoría empresarial. La prestación de servicios se realiza conforme a la naturaleza y alcance de cada proyecto, bajo criterios de independencia profesional y cumplimiento normativo.', 'gya'), $front_page_id);
+$footer_text_2 = gya_get_field_value('gya_footer_text_2', __('La información publicada en este sitio tiene carácter informativo y no representa una opinión profesional definitiva ni sustituye asesoría especializada para casos concretos.', 'gya'), $front_page_id);
 $footer_copyright = gya_get_field_value('gya_footer_copyright', 'G&A Gómez y Asociados, S.C.', $front_page_id);
 
 $footer_address = 'Anillo Perif. 3332 piso 1201, Jardines del Pedregal, Álvaro Obregón, 01900 Ciudad de México, CDMX';
@@ -21,11 +21,11 @@ $footer_phone_href = preg_replace('/[^\d+]/', '', $footer_phone);
 
 foreach ($footer_legal_links as &$legal_link) {
     if (!empty($legal_link['url']) && $legal_link['url'] === '#privacidad') {
-        $legal_link['url'] = home_url('/aviso-de-privacidad/');
+        $legal_link['url'] = gya_language_page_url('aviso-de-privacidad');
     }
 
     if (!empty($legal_link['url']) && $legal_link['url'] === '#cookies') {
-        $legal_link['url'] = home_url('/cookies/');
+        $legal_link['url'] = gya_language_page_url('cookies');
     }
 }
 unset($legal_link);
@@ -70,7 +70,7 @@ foreach ($footer_legal_links as $legal_link) {
 ?>
 <footer class="site-footer" id="contacto">
     <div class="shell">
-        <a class="footer-logo" href="<?php echo esc_url(home_url('/')); ?>" aria-label="Inicio GYA">
+        <a class="footer-logo" href="<?php echo esc_url(gya_language_home_url()); ?>" aria-label="<?php esc_attr_e('Inicio GYA', 'gya'); ?>">
             <?php if ($footer_logo_markup !== '') : ?>
                 <?php echo $footer_logo_markup; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Trusted local SVG. ?>
             <?php else : ?>
@@ -102,7 +102,7 @@ foreach ($footer_legal_links as $legal_link) {
                 <?php endif; ?>
             <?php endif; ?>
             <?php if (!empty($footer_social_links)) : ?>
-                <div class="footer-social" aria-label="Redes sociales">
+                <div class="footer-social" aria-label="<?php esc_attr_e('Redes sociales', 'gya'); ?>">
                     <?php foreach ($footer_social_links as $social_link) : ?>
                         <a href="<?php echo esc_url($social_link['url']); ?>" target="_blank" rel="noopener" aria-label="<?php echo esc_attr($social_link['label']); ?>">
                             <img src="<?php echo esc_url($social_link['icon']); ?>" alt="">
@@ -113,7 +113,7 @@ foreach ($footer_legal_links as $legal_link) {
         </nav>
         <div class="footer-line"></div>
         <div class="footer-body">
-            <address class="footer-contact" aria-label="Dirección">
+            <address class="footer-contact" aria-label="<?php esc_attr_e('Dirección', 'gya'); ?>">
                 <a class="footer-contact-row" href="<?php echo esc_url($footer_address_url); ?>" target="_blank" rel="noopener noreferrer">
                     <svg viewBox="0 0 24 24" focusable="false" aria-hidden="true">
                         <path d="M12 21s7-6.2 7-12a7 7 0 0 0-14 0c0 5.8 7 12 7 12z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" />
@@ -135,7 +135,7 @@ foreach ($footer_legal_links as $legal_link) {
             </div>
         </div>
         <?php if ($footer_is_redesign_page && $has_legal_links) : ?>
-            <nav class="footer-legal" aria-label="Información legal">
+            <nav class="footer-legal" aria-label="<?php esc_attr_e('Información legal', 'gya'); ?>">
                 <?php foreach ($footer_legal_links as $legal_link) : ?>
                     <?php if (!empty($legal_link['text']) && !empty($legal_link['url'])) : ?>
                         <a href="<?php echo esc_url($legal_link['url']); ?>"><?php echo esc_html($legal_link['text']); ?></a>

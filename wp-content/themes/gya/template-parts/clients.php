@@ -17,7 +17,7 @@ $clients_class = isset($args['section_class']) ? $args['section_class'] : 'gya-c
 ?>
 <section class="<?php echo esc_attr($clients_class); ?>" aria-labelledby="clients-title">
     <div class="gya-design-shell">
-        <h2 id="clients-title">Nuestros clientes</h2>
+        <h2 id="clients-title"><?php esc_html_e('Nuestros clientes', 'gya'); ?></h2>
         <div class="gya-clients__logos">
             <?php foreach ($client_logos as $client_name => $client_logo) : ?>
                 <img src="<?php echo esc_url(get_template_directory_uri() . '/assets/images/sponsor/' . $client_logo); ?>" alt="<?php echo esc_attr($client_name); ?>" loading="lazy">

@@ -18,6 +18,9 @@ function gya_seed_front_page_fields() {
     }
 
     $front_page_id = (int) get_option('page_on_front');
+    if ($front_page_id && function_exists('pll_get_post') && pll_default_language()) {
+        $front_page_id = (int) pll_get_post($front_page_id, pll_default_language());
+    }
     if ($front_page_id <= 0) {
         return;
     }

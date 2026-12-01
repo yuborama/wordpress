@@ -5,36 +5,35 @@ if (!defined('ABSPATH')) {
 }
 
 $page_id = get_queried_object_id();
-$upload_dir = wp_upload_dir();
-$upload_base = trailingslashit($upload_dir['baseurl']);
-$hero_slides = function_exists('gya_get_hero_slides_from_posts') ? gya_get_hero_slides_from_posts() : array();
+$source_language = function_exists('pll_default_language') ? pll_default_language() : '';
+if ($source_language && $source_language === pll_current_language()) {
+    $source_language = '';
+}
+
+$hero_slides = gya_get_hero_slides_from_posts();
+$hero_image = '';
+if ($source_language && (!$hero_slides || in_array('', array_column($hero_slides, 'image'), true))) {
+    $source_images = array_filter(array_column(gya_get_hero_slides_from_posts($source_language), 'image'));
+    $hero_image = reset($source_images) ?: '';
+}
 
 if (empty($hero_slides)) {
     $hero_slides[] = array(
         'eyebrow' => '',
-        'title' => 'Estrategia y experiencia para decisiones que generan valor.',
-        'body' => 'G&A es una firma boutique de consultoría y asesoría empresarial que integra experiencia fiscal, financiera, jurídica y corporativa para acompañar a las empresas con claridad, certeza y visión estratégica.',
-        'cta' => 'LA FIRMA',
-        'href' => home_url('/weare/'),
-        'image' => $upload_base . '2026/07/cardservice3.jpg',
+        'title' => __('Estrategia y experiencia para decisiones que generan valor.', 'gya'),
+        'body' => __('G&A es una firma boutique de consultoría y asesoría empresarial que integra experiencia fiscal, financiera, jurídica y corporativa para acompañar a las empresas con claridad, certeza y visión estratégica.', 'gya'),
+        'cta' => __('LA FIRMA', 'gya'),
+        'href' => gya_language_page_url('weare'),
+        'image' => $hero_image,
     );
 }
 
 foreach ($hero_slides as &$hero_slide) {
     if (empty($hero_slide['image'])) {
-        $hero_slide['image'] = $upload_base . '2026/07/cardservice3.jpg';
+        $hero_slide['image'] = $hero_image;
     }
 }
 unset($hero_slide);
-
-$area_images = array(
-    'Fiscal y Financiero' => $upload_base . '2026/07/cardservice1.jpg',
-    'Legal' => $upload_base . '2026/07/BANNER-2.png',
-    'Auditoría' => $upload_base . '2026/07/cardservice3.jpg',
-    'Nóminas' => $upload_base . '2026/07/office2.jpg',
-    'EPT' => $upload_base . '2026/07/EPT.png',
-    'T.I.' => $upload_base . '2026/07/insightsCardTeam.jpg',
-);
 
 $areas_query = new WP_Query(
     array(
@@ -63,13 +62,11 @@ if ($areas_query->have_posts()) {
             $description = wp_trim_words(wp_strip_all_tags(gya_get_post_field_value('long_description', $area_id, '')), 18, '...');
         }
 
-        $image = has_post_thumbnail($area_id) ? get_the_post_thumbnail_url($area_id, 'large') : '';
-
         $areas[] = array(
             'title' => $title,
             'description' => $description,
             'url' => get_permalink($area_id),
-            'image' => $image ? $image : (isset($area_images[$title]) ? $area_images[$title] : $upload_base . '2026/07/office.jpg'),
+            'image' => gya_language_post_thumbnail_url($area_id, 'large'),
         );
     }
 
@@ -78,13 +75,28 @@ if ($areas_query->have_posts()) {
 
 if (empty($areas)) {
     $areas = array(
-        array('title' => 'Fiscal y Financiero', 'description' => 'Estrategias fiscales, cumplimiento y optimización financiera para operar con mayor claridad y seguridad.', 'url' => '#', 'image' => $area_images['Fiscal y Financiero']),
-        array('title' => 'Legal', 'description' => 'Asesoría legal estratégica para acompañar el crecimiento y operación de tu empresa.', 'url' => '#', 'image' => $area_images['Legal']),
-        array('title' => 'Auditoría', 'description' => 'Auditoría financiera, fiscal y operativa con enfoque en transparencia, control y reducción de riesgos.', 'url' => '#', 'image' => $area_images['Auditoría']),
-        array('title' => 'Nóminas', 'description' => 'Apoyamos a las empresas en la administración y cumplimiento de sus procesos de nómina y seguridad social.', 'url' => '#', 'image' => $area_images['Nóminas']),
-        array('title' => 'EPT', 'description' => 'Acompañamos el cumplimiento de obligaciones en materia de estudios de precios de transferencia.', 'url' => '#', 'image' => $area_images['EPT']),
-        array('title' => 'T.I.', 'description' => 'Soluciones a la medida para atender necesidades específicas de negocio.', 'url' => '#', 'image' => $area_images['T.I.']),
+        'fiscal-y-financiero' => array('title' => __('Fiscal y Financiero', 'gya'), 'description' => __('Estrategias fiscales, cumplimiento y optimización financiera para operar con mayor claridad y seguridad.', 'gya'), 'url' => '#', 'image' => ''),
+        'legal-corporativo' => array('title' => __('Legal', 'gya'), 'description' => __('Asesoría legal estratégica para acompañar el crecimiento y operación de tu empresa.', 'gya'), 'url' => '#', 'image' => ''),
+        'auditoria' => array('title' => __('Auditoría', 'gya'), 'description' => __('Auditoría financiera, fiscal y operativa con enfoque en transparencia, control y reducción de riesgos.', 'gya'), 'url' => '#', 'image' => ''),
+        'nominas' => array('title' => __('Nóminas', 'gya'), 'description' => __('Apoyamos a las empresas en la administración y cumplimiento de sus procesos de nómina y seguridad social.', 'gya'), 'url' => '#', 'image' => ''),
+        'ept' => array('title' => __('EPT', 'gya'), 'description' => __('Acompañamos el cumplimiento de obligaciones en materia de estudios de precios de transferencia.', 'gya'), 'url' => '#', 'image' => ''),
+        'tecnologia-de-informacion' => array('title' => __('T.I.', 'gya'), 'description' => __('Soluciones a la medida para atender necesidades específicas de negocio.', 'gya'), 'url' => '#', 'image' => ''),
     );
+
+    if ($source_language) {
+        $source_areas = get_posts(array(
+            'post_type' => 'gya_category',
+            'post_status' => 'publish',
+            'posts_per_page' => count($areas),
+            'post_name__in' => array_keys($areas),
+            'lang' => $source_language,
+            'suppress_filters' => false,
+        ));
+
+        foreach ($source_areas as $source_area) {
+            $areas[$source_area->post_name]['image'] = get_the_post_thumbnail_url($source_area, 'large');
+        }
+    }
 }
 
 get_header();
@@ -127,15 +139,25 @@ get_header();
 
     <section class="gya-areas gya-grid-bg" id="areas">
         <div class="gya-design-shell">
-            <h2>ÁREAS</h2>
+            <h2><?php esc_html_e('ÁREAS', 'gya'); ?></h2>
             <div class="gya-areas__grid">
                 <?php foreach (array_slice($areas, 0, 6) as $area) : ?>
-                    <a class="gya-area-card" href="<?php echo esc_url($area['url']); ?>">
-                        <img src="<?php echo esc_url($area['image']); ?>" alt="<?php echo esc_attr($area['title']); ?>" loading="lazy">
+                    <?php if ($area['url'] === '#') : ?>
+                        <article class="gya-area-card">
+                    <?php else : ?>
+                        <a class="gya-area-card" href="<?php echo esc_url($area['url']); ?>">
+                    <?php endif; ?>
+                        <?php if (!empty($area['image'])) : ?>
+                            <img src="<?php echo esc_url($area['image']); ?>" alt="<?php echo esc_attr($area['title']); ?>" loading="lazy">
+                        <?php endif; ?>
                         <span><?php echo esc_html($area['title']); ?></span>
                         <p><?php echo esc_html($area['description']); ?></p>
-                        <i aria-hidden="true">→</i>
-                    </a>
+                    <?php if ($area['url'] === '#') : ?>
+                        </article>
+                    <?php else : ?>
+                            <i aria-hidden="true">→</i>
+                        </a>
+                    <?php endif; ?>
                 <?php endforeach; ?>
             </div>
         </div>
@@ -149,29 +171,29 @@ get_header();
         null,
         array(
             'section_id' => 'nosotros',
-            'cta_url' => home_url('/contact/'),
+            'cta_url' => gya_language_page_url('contact'),
         )
     );
     ?>
 
     <section class="gya-distinguish gya-grid-bg" id="servicios">
         <div class="gya-design-shell">
-            <h2>LO QUE NOS DISTINGUE</h2>
+            <h2><?php esc_html_e('LO QUE NOS DISTINGUE', 'gya'); ?></h2>
             <div class="gya-distinguish__grid">
                 <article>
                     <img src="<?php echo esc_url(get_template_directory_uri() . '/assets/images/nosotros/seguimiento.svg'); ?>" alt="">
-                    <h3>TECNOLOGÍA Y SEGUIMIENTO</h3>
-                    <p>Integramos herramientas y metodologías de trabajo que nos permiten dar seguimiento a proyectos, centralizar información clave y mantener una comunicación más clara durante cada etapa del servicio.</p>
+                    <h3><?php esc_html_e('TECNOLOGÍA Y SEGUIMIENTO', 'gya'); ?></h3>
+                    <p><?php esc_html_e('Integramos herramientas y metodologías de trabajo que nos permiten dar seguimiento a proyectos, centralizar información clave y mantener una comunicación más clara durante cada etapa del servicio.', 'gya'); ?></p>
                 </article>
                 <article>
                     <img src="<?php echo esc_url(get_template_directory_uri() . '/assets/images/nosotros/iso.svg'); ?>" alt="">
-                    <h3>CALIDAD CERTIFICADA</h3>
-                    <p>Nuestra firma evalúa y fortalece continuamente sus procesos mediante un Sistema de Calidad ISO 9001:2015, con el objetivo de ofrecer un servicio más sólido, ordenado y confiable.</p>
+                    <h3><?php esc_html_e('CALIDAD CERTIFICADA', 'gya'); ?></h3>
+                    <p><?php esc_html_e('Nuestra firma evalúa y fortalece continuamente sus procesos mediante un Sistema de Calidad ISO 9001:2015, con el objetivo de ofrecer un servicio más sólido, ordenado y confiable.', 'gya'); ?></p>
                 </article>
                 <article>
                     <img src="<?php echo esc_url(get_template_directory_uri() . '/assets/images/nosotros/defensa.svg'); ?>" alt="">
-                    <h3>RECONOCIMIENTO</h3>
-                    <p>G&amp;A fue reconocida por segundo año consecutivo por la revista Defensa Fiscal como una de las Grandes Firmas de Fiscalistas en México, reflejo de la experiencia y especialización de nuestro equipo.</p>
+                    <h3><?php esc_html_e('RECONOCIMIENTO', 'gya'); ?></h3>
+                    <p><?php esc_html_e('G&A fue reconocida por segundo año consecutivo por la revista Defensa Fiscal como una de las Grandes Firmas de Fiscalistas en México, reflejo de la experiencia y especialización de nuestro equipo.', 'gya'); ?></p>
                 </article>
             </div>
         </div>
