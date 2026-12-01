@@ -1,0 +1,6 @@
+0000.019 (R) [notice] Looking for db archive: file name: backup_2026-11-30-2207_GampA_Consultora_Fiscal_L_d71664c879f2-db.gz
+0000.020 (R) [notice] Archive is expected to be size: 406.4 KB: OK
+0000.025 (R) [notice] Looking for plugins archive: file name: backup_2026-11-30-2207_GampA_Consultora_Fiscal_L_d71664c879f2-plugins.zip
+0000.026 (R) [notice] Archive is expected to be size: 22596 KB: OK
+0000.032 (R) [warning] Error: Existing unremoved folders from a previous restore exist (please use the "Delete old folders" button to delete them before trying again): C:\Users\Usuario\Local Sites\gya\app\public/wp-content/updraft/plugins-old
+0000.036 (R) [notice] Restore failed...

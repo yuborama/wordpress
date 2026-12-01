@@ -1,0 +1,6 @@
+0000.001 (0) Opened log file at time: Tue, 01 Dec 2026 04:11:17 +0000 on http://gya.local
+0000.005 (0) UpdraftPlus WordPress backup plugin (https://updraftplus.com): 1.26.11 WP: 7.0.2 PHP: 8.2.29 (cgi-fcgi, Windows NT DESKTOP-38IM6S8 10.0 build 26300 (Windows 11) AMD64) MySQL: 8.4.0 (max packet size=1073741824) WPLANG: es_MX Server: nginx/1.26.1 safe_mode: 0 max_execution_time: 900 memory_limit: 256M (used: 9.1M | 10M) multisite: N openssl: OpenSSL 3.0.15 3 Sep 2024 mcrypt: N LANG:  WP Proxy: disabled ZipArchive::addFile: Y
+0000.008 (0) Free space on disk containing Updraft's temporary directory: 185924.5 MB
+0000.019 (0) Tasks: Backup files: 1 (schedule: fortnightly) Backup DB:  (schedule: fortnightly)
+0000.022 (0) Processed schedules. Combining jobs from identical schedules. Tasks now: Backup files: 1 Backup DB: 1
+0000.027 (0) Scheduled backup aborted - another backup of this type was apparently invoked by the WordPress scheduler only 222 seconds ago - the WordPress scheduler invoking events multiple times usually indicates a very overloaded server (or other plugins that mis-use the scheduler)

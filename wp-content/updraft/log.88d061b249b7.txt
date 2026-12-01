@@ -1,0 +1,404 @@
+0000.007 () Opened log file at time: Tue, 01 Dec 2026 04:10:55 +0000 on http://gya.local
+0000.007 () UpdraftPlus WordPress backup plugin (https://updraftplus.com): 1.26.11 WP: 7.0.2 PHP: 8.2.29 (cgi-fcgi, Windows NT DESKTOP-38IM6S8 10.0 build 26300 (Windows 11) AMD64) MySQL: 8.4.0 (max packet size=1073741824) WPLANG: es_MX Server: nginx/1.26.1 safe_mode: 0 max_execution_time: 900 memory_limit: 256M (used: 8.9M | 10M) multisite: N openssl: OpenSSL 3.0.15 3 Sep 2024 mcrypt: N LANG:  WP Proxy: disabled ZipArchive::addFile: Y
+0000.008 () Free space on disk containing Updraft's temporary directory: 186005.6 MB
+0000.015 () Restore setup, now closing connection and starting restore over AJAX.
+0000.005 () Opened log file at time: Tue, 01 Dec 2026 04:10:55 +0000 on http://gya.local
+0000.006 () UpdraftPlus WordPress backup plugin (https://updraftplus.com): 1.26.11 WP: 7.0.2 PHP: 8.2.29 (cgi-fcgi, Windows NT DESKTOP-38IM6S8 10.0 build 26300 (Windows 11) AMD64) MySQL: 8.4.0 (max packet size=1073741824) WPLANG: en_US Server: nginx/1.26.1 safe_mode: 0 max_execution_time: 900 memory_limit: 256M (used: 6.8M | 8M) multisite: N openssl: OpenSSL 3.0.15 3 Sep 2024 mcrypt: N LANG:  WP Proxy: disabled ZipArchive::addFile: Y
+0000.006 () Free space on disk containing Updraft's temporary directory: 186004.5 MB
+0000.007 () Ensuring WP_Filesystem is setup for a restore
+0000.009 () WP_Filesystem is setup and ready for a restore
+0000.015 () Restore job started. Entities to restore: plugins, themes, db. Restore options: {"updraft_restorer_replacesiteurl":"1","include_unspecified_tables":false,"tables_to_restore":["owjo_options","owjo_users","owjo_usermeta","owjo_actionscheduler_actions","owjo_actionscheduler_claims","owjo_actionscheduler_groups","owjo_actionscheduler_logs","owjo_commentmeta","owjo_comments","owjo_links","owjo_postmeta","owjo_posts","owjo_snippets","owjo_term_relationships","owjo_term_taxonomy","owjo_termmeta","owjo_terms","owjo_e_events","owjo_imunify_bot_blocks","owjo_imunify_bot_blocks_active","owjo_imunify_bot_hourly","owjo_imunify_bot_hourly_ip","owjo_imunify_bot_rl","owjo_imunify_bot_violations","owjo_rank_math_internal_links","owjo_rank_math_internal_meta","owjo_wc_admin_note_actions","owjo_wc_admin_notes","owjo_wc_category_lookup","owjo_wc_customer_lookup","owjo_wc_download_log","owjo_wc_email_unsubscribes","owjo_wc_order_addresses","owjo_wc_order_coupon_lookup","owjo_wc_order_operational_data","owjo_wc_order_product_lookup","owjo_wc_order_stats","owjo_wc_order_tax_lookup","owjo_wc_orders","owjo_wc_orders_meta","owjo_wc_product_attributes_lookup","owjo_wc_product_download_directories","owjo_wc_product_meta_lookup","owjo_wc_rate_limits","owjo_wc_reserved_stock","owjo_wc_tax_rate_classes","owjo_wc_webhooks","owjo_woocommerce_api_keys","owjo_woocommerce_attribute_taxonomies","owjo_woocommerce_downloadable_product_permissions","owjo_woocommerce_log","owjo_woocommerce_order_itemmeta","owjo_woocommerce_order_items","owjo_woocommerce_payment_tokenmeta","owjo_woocommerce_payment_tokens","owjo_woocommerce_sessions","owjo_woocommerce_shipping_zone_locations","owjo_woocommerce_shipping_zone_methods","owjo_woocommerce_shipping_zones","owjo_woocommerce_tax_rate_locations","owjo_woocommerce_tax_rates","owjo_wpfm_backup","owjo_wpmailsmtp_debug_events","owjo_wpmailsmtp_tasks_meta"],"tables_to_skip":[],"updraft_encryptionphrase":"","updraft_restorer_wpcore_includewpconfig":false,"updraft_incremental_restore_point":-1}
+0000.033 () Entity: db
+0000.033 () restore_backup(backup_file=backup_2026-11-30-2207_GampA_Consultora_Fiscal_L_d71664c879f2-db.gz, type=db, info=a:0:{}, last_one=)
+0000.033 () Unpacking backup... (backup_2026-11-30-2207_GampA_Consultora_Fiscal_L_d71664c879f2-db.gz, 0.4 Mb)
+0000.041 () Database successfully unpacked
+0000.042 () Restoring the database (on a large site this can take a long time - if it times out (which can happen if your web hosting company has configured your hosting to limit resources) then you should use a different method, such as phpMyAdmin)...
+0000.047 () Using direct MySQL access; value of use_mysqli is: 1
+0000.048 () SQL compatibility mode is now: NO_ZERO_IN_DATE,ERROR_FOR_DIVISION_BY_ZERO,NO_ENGINE_SUBSTITUTION
+0000.122 () Max packet size: 1024 MB
+0000.122 () Entering maintenance mode
+0000.122 () Enabling Maintenance mode&#8230;
+0000.146 () Backup of: https://www.gyaonline.com
+0000.147 () Content URL: https://www.gyaonline.com/wp-content
+0000.147 () Uploads URL: https://www.gyaonline.com/wp-content/uploads
+0000.147 () Old table prefix: owjo_
+0000.148 () Old ABSPATH: /home/gyaonlin/public_html/
+0000.148 () UpdraftPlus plugin slug: updraftplus/updraftplus.php
+0000.148 () Site information: multisite=0
+0000.148 () Site information: sql_mode=NO_ZERO_IN_DATE,ERROR_FOR_DIVISION_BY_ZERO,NO_ENGINE_SUBSTITUTION
+0000.149 () Skipped execution of SQL statement (unwanted or internally handled type=18): /*!40101 SET @OLD_SQL_MODE=@@SQL_MODE, SQL_MODE='NO_AUTO_VALUE_ON_ZERO' */;
+0000.150 () New table prefix: ct_
+0000.156 () Processing table (InnoDB): owjo_options - will restore as: ct_options
+0000.446 () Atomic restore: dropping original table (wp_options)
+0000.506 () Atomic restore: renaming new table (ct_options) to final table name (wp_options)
+0000.521 () Restoring prior UD configuration (table: wp_options; keys: 103)
+0001.089 () Table prefix has changed: changing options table field(s) accordingly (options)
+0001.091 () Options table fields changed OK
+0001.096 () Search and replacing table: wp_options: rows: 354
+0001.136 () Processing table (InnoDB): owjo_users - will restore as: ct_users
+0001.179 () Atomic restore: dropping original table (wp_users)
+0001.192 () Atomic restore: renaming new table (ct_users) to final table name (wp_users)
+0001.209 () Search and replacing table: wp_users: rows: 1
+0001.214 () Processing table (InnoDB): owjo_usermeta - will restore as: ct_usermeta
+0001.259 () Atomic restore: dropping original table (wp_usermeta)
+0001.271 () Atomic restore: renaming new table (ct_usermeta) to final table name (wp_usermeta)
+0001.284 () Table prefix has changed: changing usermeta table field(s) accordingly
+0001.287 () Usermeta table fields changed OK
+0001.289 () Search and replacing table: wp_usermeta: rows: 56
+0001.290 () Processing table (InnoDB): owjo_actionscheduler_actions - will restore as: ct_actionscheduler_actions
+0001.352 () Atomic restore: dropping original table (wp_actionscheduler_actions)
+0001.369 () Atomic restore: renaming new table (ct_actionscheduler_actions) to final table name (wp_actionscheduler_actions)
+0001.386 () Search and replacing table: wp_actionscheduler_actions: rows: 32
+0001.387 () Processing table (InnoDB): owjo_actionscheduler_claims - will restore as: ct_actionscheduler_claims
+0001.421 () Atomic restore: dropping original table (wp_actionscheduler_claims)
+0001.441 () Atomic restore: renaming new table (ct_actionscheduler_claims) to final table name (wp_actionscheduler_claims)
+0001.475 () Search and replacing table: wp_actionscheduler_claims: rows: 0
+0001.475 () Processing table (InnoDB): owjo_actionscheduler_groups - will restore as: ct_actionscheduler_groups
+0001.536 () Atomic restore: dropping original table (wp_actionscheduler_groups)
+0001.548 () Atomic restore: renaming new table (ct_actionscheduler_groups) to final table name (wp_actionscheduler_groups)
+0001.564 () Search and replacing table: wp_actionscheduler_groups: rows: 3
+0001.564 () Processing table (InnoDB): owjo_actionscheduler_logs - will restore as: ct_actionscheduler_logs
+0001.608 () Atomic restore: dropping original table (wp_actionscheduler_logs)
+0001.620 () Atomic restore: renaming new table (ct_actionscheduler_logs) to final table name (wp_actionscheduler_logs)
+0001.637 () Search and replacing table: wp_actionscheduler_logs: rows: 94
+0001.638 () Processing table (InnoDB): owjo_commentmeta - will restore as: ct_commentmeta
+0001.672 () Atomic restore: dropping original table (wp_commentmeta)
+0001.689 () Atomic restore: renaming new table (ct_commentmeta) to final table name (wp_commentmeta)
+0001.705 () Search and replacing table: wp_commentmeta: rows: 0
+0001.705 () Processing table (InnoDB): owjo_comments - will restore as: ct_comments
+0001.756 () Atomic restore: dropping original table (wp_comments)
+0001.772 () Atomic restore: renaming new table (ct_comments) to final table name (wp_comments)
+0001.792 () Search and replacing table: wp_comments: rows: 1
+0001.792 () Processing table (InnoDB): owjo_links - will restore as: ct_links
+0001.829 () Atomic restore: dropping original table (wp_links)
+0001.844 () Atomic restore: renaming new table (ct_links) to final table name (wp_links)
+0001.860 () Search and replacing table: wp_links: rows: 0
+0001.860 () Processing table (InnoDB): owjo_postmeta - will restore as: ct_postmeta
+0002.010 () Atomic restore: dropping original table (wp_postmeta)
+0002.023 () Atomic restore: renaming new table (ct_postmeta) to final table name (wp_postmeta)
+0002.040 () Search and replacing table: wp_postmeta: rows: 9
+0002.058 () Processing table (InnoDB): owjo_posts - will restore as: ct_posts
+0002.150 () Atomic restore: dropping original table (wp_posts)
+0002.167 () Atomic restore: renaming new table (ct_posts) to final table name (wp_posts)
+0002.186 () Skipping search/replace on GUID column in posts table
+0002.188 () Search and replacing table: wp_posts: rows: 319
+0002.207 () Processing table (InnoDB): owjo_snippets - will restore as: ct_snippets
+0002.255 () Atomic restore: dropping original table (wp_snippets)
+0002.270 () Atomic restore: renaming new table (ct_snippets) to final table name (wp_snippets)
+0002.292 () Search and replacing table: wp_snippets: rows: 5
+0002.292 () Processing table (InnoDB): owjo_term_relationships - will restore as: ct_term_relationships
+0002.347 () Atomic restore: dropping original table (wp_term_relationships)
+0002.361 () Atomic restore: renaming new table (ct_term_relationships) to final table name (wp_term_relationships)
+0002.376 () Skipping this table: data in this table (wp_term_relationships) should not be search/replaced
+0002.377 () Processing table (InnoDB): owjo_term_taxonomy - will restore as: ct_term_taxonomy
+0002.419 () Database queries processed: 50 in 2.37 seconds
+0002.427 () Atomic restore: dropping original table (wp_term_taxonomy)
+0002.443 () Atomic restore: renaming new table (ct_term_taxonomy) to final table name (wp_term_taxonomy)
+0002.468 () Search and replacing table: wp_term_taxonomy: rows: 12
+0002.469 () Processing table (InnoDB): owjo_termmeta - will restore as: ct_termmeta
+0002.584 () Atomic restore: dropping original table (wp_termmeta)
+0002.609 () Atomic restore: renaming new table (ct_termmeta) to final table name (wp_termmeta)
+0002.629 () Search and replacing table: wp_termmeta: rows: 0
+0002.630 () Processing table (InnoDB): owjo_terms - will restore as: ct_terms
+0002.680 () Atomic restore: dropping original table (wp_terms)
+0002.696 () Atomic restore: renaming new table (ct_terms) to final table name (wp_terms)
+0002.732 () Search and replacing table: wp_terms: rows: 12
+0002.732 () Processing table (MyISAM): owjo_e_events - will restore as: ct_e_events
+0002.746 () Atomic restore: dropping original table (wp_e_events)
+0002.752 () Atomic restore: renaming new table (ct_e_events) to final table name (wp_e_events)
+0002.764 () Search and replacing table: wp_e_events: rows: 0
+0002.764 () Processing table (InnoDB): owjo_imunify_bot_blocks - will restore as: ct_imunify_bot_blocks
+0002.812 () Atomic restore: dropping original table (wp_imunify_bot_blocks)
+0002.831 () Atomic restore: renaming new table (ct_imunify_bot_blocks) to final table name (wp_imunify_bot_blocks)
+0002.851 () Search and replacing table: wp_imunify_bot_blocks: rows: 1
+0002.852 () Processing table (MEMORY): owjo_imunify_bot_blocks_active - will restore as: ct_imunify_bot_blocks_active
+0002.871 () Atomic restore: dropping original table (wp_imunify_bot_blocks_active)
+0002.875 () Atomic restore: renaming new table (ct_imunify_bot_blocks_active) to final table name (wp_imunify_bot_blocks_active)
+0002.884 () Search and replacing table: wp_imunify_bot_blocks_active: rows: 0
+0002.884 () Processing table (InnoDB): owjo_imunify_bot_hourly - will restore as: ct_imunify_bot_hourly
+0002.930 () Atomic restore: dropping original table (wp_imunify_bot_hourly)
+0002.946 () Atomic restore: renaming new table (ct_imunify_bot_hourly) to final table name (wp_imunify_bot_hourly)
+0002.981 () Search and replacing table: wp_imunify_bot_hourly: rows: 129
+0002.986 () Processing table (InnoDB): owjo_imunify_bot_hourly_ip - will restore as: ct_imunify_bot_hourly_ip
+0003.032 () Atomic restore: dropping original table (wp_imunify_bot_hourly_ip)
+0003.048 () Atomic restore: renaming new table (ct_imunify_bot_hourly_ip) to final table name (wp_imunify_bot_hourly_ip)
+0003.068 () Search and replacing table: wp_imunify_bot_hourly_ip: rows: 284
+0003.082 () Processing table (MEMORY): owjo_imunify_bot_rl - will restore as: ct_imunify_bot_rl
+0003.095 () Atomic restore: dropping original table (wp_imunify_bot_rl)
+0003.100 () Atomic restore: renaming new table (ct_imunify_bot_rl) to final table name (wp_imunify_bot_rl)
+0003.108 () Search and replacing table: wp_imunify_bot_rl: rows: 0
+0003.108 () Processing table (InnoDB): owjo_imunify_bot_violations - will restore as: ct_imunify_bot_violations
+0003.154 () Atomic restore: dropping original table (wp_imunify_bot_violations)
+0003.170 () Atomic restore: renaming new table (ct_imunify_bot_violations) to final table name (wp_imunify_bot_violations)
+0003.189 () Search and replacing table: wp_imunify_bot_violations: rows: 1
+0003.189 () Processing table (InnoDB): owjo_rank_math_internal_links - will restore as: ct_rank_math_internal_links
+0003.243 () Atomic restore: dropping original table (wp_rank_math_internal_links)
+0003.259 () Atomic restore: renaming new table (ct_rank_math_internal_links) to final table name (wp_rank_math_internal_links)
+0003.279 () Search and replacing table: wp_rank_math_internal_links: rows: 0
+0003.279 () Processing table (InnoDB): owjo_rank_math_internal_meta - will restore as: ct_rank_math_internal_meta
+0003.324 () Atomic restore: dropping original table (wp_rank_math_internal_meta)
+0003.340 () Atomic restore: renaming new table (ct_rank_math_internal_meta) to final table name (wp_rank_math_internal_meta)
+0003.358 () Search and replacing table: wp_rank_math_internal_meta: rows: 207
+0003.361 () Processing table (MyISAM): owjo_wc_admin_note_actions - will restore as: ct_wc_admin_note_actions
+0003.397 () Atomic restore: dropping original table (wp_wc_admin_note_actions)
+0003.405 () Atomic restore: renaming new table (ct_wc_admin_note_actions) to final table name (wp_wc_admin_note_actions)
+0003.419 () Search and replacing table: wp_wc_admin_note_actions: rows: 186
+0003.537 () Processing table (MyISAM): owjo_wc_admin_notes - will restore as: ct_wc_admin_notes
+0003.573 () Atomic restore: dropping original table (wp_wc_admin_notes)
+0003.578 () Atomic restore: renaming new table (ct_wc_admin_notes) to final table name (wp_wc_admin_notes)
+0003.591 () Search and replacing table: wp_wc_admin_notes: rows: 151
+0003.602 () Processing table (MyISAM): owjo_wc_category_lookup - will restore as: ct_wc_category_lookup
+0003.619 () Atomic restore: dropping original table (wp_wc_category_lookup)
+0003.624 () Atomic restore: renaming new table (ct_wc_category_lookup) to final table name (wp_wc_category_lookup)
+0003.636 () Search and replacing table: wp_wc_category_lookup: rows: 10
+0003.637 () Processing table (MyISAM): owjo_wc_customer_lookup - will restore as: ct_wc_customer_lookup
+0003.655 () Atomic restore: dropping original table (wp_wc_customer_lookup)
+0003.668 () Atomic restore: renaming new table (ct_wc_customer_lookup) to final table name (wp_wc_customer_lookup)
+0003.682 () Search and replacing table: wp_wc_customer_lookup: rows: 0
+0003.682 () Processing table (MyISAM): owjo_wc_download_log - will restore as: ct_wc_download_log
+0003.695 () Atomic restore: dropping original table (wp_wc_download_log)
+0003.700 () Atomic restore: renaming new table (ct_wc_download_log) to final table name (wp_wc_download_log)
+0003.711 () Search and replacing table: wp_wc_download_log: rows: 0
+0003.711 () Processing table (MyISAM): owjo_wc_email_unsubscribes - will restore as: ct_wc_email_unsubscribes
+0003.726 () Atomic restore: dropping original table (wp_wc_email_unsubscribes)
+0003.732 () Atomic restore: renaming new table (ct_wc_email_unsubscribes) to final table name (wp_wc_email_unsubscribes)
+0003.744 () Search and replacing table: wp_wc_email_unsubscribes: rows: 0
+0003.744 () Processing table (MyISAM): owjo_wc_order_addresses - will restore as: ct_wc_order_addresses
+0003.769 () Atomic restore: dropping original table (wp_wc_order_addresses)
+0003.776 () Atomic restore: renaming new table (ct_wc_order_addresses) to final table name (wp_wc_order_addresses)
+0003.789 () Search and replacing table: wp_wc_order_addresses: rows: 0
+0003.789 () Processing table (MyISAM): owjo_wc_order_coupon_lookup - will restore as: ct_wc_order_coupon_lookup
+0003.807 () Atomic restore: dropping original table (wp_wc_order_coupon_lookup)
+0003.812 () Atomic restore: renaming new table (ct_wc_order_coupon_lookup) to final table name (wp_wc_order_coupon_lookup)
+0003.825 () Search and replacing table: wp_wc_order_coupon_lookup: rows: 0
+0003.825 () Processing table (MyISAM): owjo_wc_order_operational_data - will restore as: ct_wc_order_operational_data
+0003.839 () Database queries processed: 100 in 3.79 seconds
+0003.840 () Atomic restore: dropping original table (wp_wc_order_operational_data)
+0003.844 () Atomic restore: renaming new table (ct_wc_order_operational_data) to final table name (wp_wc_order_operational_data)
+0003.856 () Search and replacing table: wp_wc_order_operational_data: rows: 0
+0003.856 () Processing table (MyISAM): owjo_wc_order_product_lookup - will restore as: ct_wc_order_product_lookup
+0003.880 () Atomic restore: dropping original table (wp_wc_order_product_lookup)
+0003.886 () Atomic restore: renaming new table (ct_wc_order_product_lookup) to final table name (wp_wc_order_product_lookup)
+0003.899 () Search and replacing table: wp_wc_order_product_lookup: rows: 0
+0003.899 () Processing table (MyISAM): owjo_wc_order_stats - will restore as: ct_wc_order_stats
+0003.917 () Atomic restore: dropping original table (wp_wc_order_stats)
+0003.927 () Atomic restore: renaming new table (ct_wc_order_stats) to final table name (wp_wc_order_stats)
+0003.941 () Search and replacing table: wp_wc_order_stats: rows: 0
+0003.941 () Processing table (MyISAM): owjo_wc_order_tax_lookup - will restore as: ct_wc_order_tax_lookup
+0003.955 () Atomic restore: dropping original table (wp_wc_order_tax_lookup)
+0003.961 () Atomic restore: renaming new table (ct_wc_order_tax_lookup) to final table name (wp_wc_order_tax_lookup)
+0003.981 () Search and replacing table: wp_wc_order_tax_lookup: rows: 0
+0003.981 () Processing table (MyISAM): owjo_wc_orders - will restore as: ct_wc_orders
+0003.995 () Atomic restore: dropping original table (wp_wc_orders)
+0004.002 () Atomic restore: renaming new table (ct_wc_orders) to final table name (wp_wc_orders)
+0004.021 () Search and replacing table: wp_wc_orders: rows: 0
+0004.021 () Processing table (MyISAM): owjo_wc_orders_meta - will restore as: ct_wc_orders_meta
+0004.034 () Atomic restore: dropping original table (wp_wc_orders_meta)
+0004.039 () Atomic restore: renaming new table (ct_wc_orders_meta) to final table name (wp_wc_orders_meta)
+0004.055 () Search and replacing table: wp_wc_orders_meta: rows: 0
+0004.056 () Processing table (MyISAM): owjo_wc_product_attributes_lookup - will restore as: ct_wc_product_attributes_lookup
+0004.083 () Atomic restore: dropping original table (wp_wc_product_attributes_lookup)
+0004.088 () Atomic restore: renaming new table (ct_wc_product_attributes_lookup) to final table name (wp_wc_product_attributes_lookup)
+0004.099 () Search and replacing table: wp_wc_product_attributes_lookup: rows: 25
+0004.102 () Processing table (MyISAM): owjo_wc_product_download_directories - will restore as: ct_wc_product_download_directories
+0004.131 () Atomic restore: dropping original table (wp_wc_product_download_directories)
+0004.136 () Atomic restore: renaming new table (ct_wc_product_download_directories) to final table name (wp_wc_product_download_directories)
+0004.149 () Search and replacing table: wp_wc_product_download_directories: rows: 2
+0004.153 () Processing table (MyISAM): owjo_wc_product_meta_lookup - will restore as: ct_wc_product_meta_lookup
+0004.173 () Atomic restore: dropping original table (wp_wc_product_meta_lookup)
+0004.179 () Atomic restore: renaming new table (ct_wc_product_meta_lookup) to final table name (wp_wc_product_meta_lookup)
+0004.192 () Search and replacing table: wp_wc_product_meta_lookup: rows: 0
+0004.192 () Processing table (MyISAM): owjo_wc_rate_limits - will restore as: ct_wc_rate_limits
+0004.211 () Atomic restore: dropping original table (wp_wc_rate_limits)
+0004.218 () Atomic restore: renaming new table (ct_wc_rate_limits) to final table name (wp_wc_rate_limits)
+0004.231 () Search and replacing table: wp_wc_rate_limits: rows: 0
+0004.231 () Processing table (MyISAM): owjo_wc_reserved_stock - will restore as: ct_wc_reserved_stock
+0004.245 () Atomic restore: dropping original table (wp_wc_reserved_stock)
+0004.250 () Atomic restore: renaming new table (ct_wc_reserved_stock) to final table name (wp_wc_reserved_stock)
+0004.262 () Search and replacing table: wp_wc_reserved_stock: rows: 0
+0004.262 () Processing table (MyISAM): owjo_wc_tax_rate_classes - will restore as: ct_wc_tax_rate_classes
+0004.280 () Atomic restore: dropping original table (wp_wc_tax_rate_classes)
+0004.285 () Atomic restore: renaming new table (ct_wc_tax_rate_classes) to final table name (wp_wc_tax_rate_classes)
+0004.295 () Search and replacing table: wp_wc_tax_rate_classes: rows: 2
+0004.297 () Processing table (MyISAM): owjo_wc_webhooks - will restore as: ct_wc_webhooks
+0004.312 () Atomic restore: dropping original table (wp_wc_webhooks)
+0004.318 () Atomic restore: renaming new table (ct_wc_webhooks) to final table name (wp_wc_webhooks)
+0004.332 () Search and replacing table: wp_wc_webhooks: rows: 0
+0004.332 () Processing table (MyISAM): owjo_woocommerce_api_keys - will restore as: ct_woocommerce_api_keys
+0004.346 () Atomic restore: dropping original table (wp_woocommerce_api_keys)
+0004.351 () Atomic restore: renaming new table (ct_woocommerce_api_keys) to final table name (wp_woocommerce_api_keys)
+0004.367 () Search and replacing table: wp_woocommerce_api_keys: rows: 0
+0004.367 () Processing table (MyISAM): owjo_woocommerce_attribute_taxonomies - will restore as: ct_woocommerce_attribute_taxonomies
+0004.384 () Atomic restore: dropping original table (wp_woocommerce_attribute_taxonomies)
+0004.389 () Atomic restore: renaming new table (ct_woocommerce_attribute_taxonomies) to final table name (wp_woocommerce_attribute_taxonomies)
+0004.400 () Search and replacing table: wp_woocommerce_attribute_taxonomies: rows: 2
+0004.401 () Processing table (MyISAM): owjo_woocommerce_downloadable_product_permissions - will restore as: ct_woocommerce_downloadable_product_permissions
+0004.413 () Atomic restore: dropping original table (wp_woocommerce_downloadable_product_permissions)
+0004.419 () Atomic restore: renaming new table (ct_woocommerce_downloadable_product_permissions) to final table name (wp_woocommerce_downloadable_product_permissions)
+0004.430 () Search and replacing table: wp_woocommerce_downloadable_product_permissions: rows: 0
+0004.430 () Processing table (MyISAM): owjo_woocommerce_log - will restore as: ct_woocommerce_log
+0004.443 () Atomic restore: dropping original table (wp_woocommerce_log)
+0004.448 () Atomic restore: renaming new table (ct_woocommerce_log) to final table name (wp_woocommerce_log)
+0004.460 () Search and replacing table: wp_woocommerce_log: rows: 0
+0004.460 () Processing table (MyISAM): owjo_woocommerce_order_itemmeta - will restore as: ct_woocommerce_order_itemmeta
+0004.500 () Atomic restore: dropping original table (wp_woocommerce_order_itemmeta)
+0004.505 () Atomic restore: renaming new table (ct_woocommerce_order_itemmeta) to final table name (wp_woocommerce_order_itemmeta)
+0004.520 () Search and replacing table: wp_woocommerce_order_itemmeta: rows: 0
+0004.520 () Processing table (MyISAM): owjo_woocommerce_order_items - will restore as: ct_woocommerce_order_items
+0004.540 () Atomic restore: dropping original table (wp_woocommerce_order_items)
+0004.546 () Atomic restore: renaming new table (ct_woocommerce_order_items) to final table name (wp_woocommerce_order_items)
+0004.557 () Skipping this table: data in this table (wp_woocommerce_order_items) should not be search/replaced
+0004.557 () Processing table (MyISAM): owjo_woocommerce_payment_tokenmeta - will restore as: ct_woocommerce_payment_tokenmeta
+0004.580 () Atomic restore: dropping original table (wp_woocommerce_payment_tokenmeta)
+0004.585 () Atomic restore: renaming new table (ct_woocommerce_payment_tokenmeta) to final table name (wp_woocommerce_payment_tokenmeta)
+0004.597 () Search and replacing table: wp_woocommerce_payment_tokenmeta: rows: 0
+0004.597 () Processing table (MyISAM): owjo_woocommerce_payment_tokens - will restore as: ct_woocommerce_payment_tokens
+0004.618 () Atomic restore: dropping original table (wp_woocommerce_payment_tokens)
+0004.625 () Atomic restore: renaming new table (ct_woocommerce_payment_tokens) to final table name (wp_woocommerce_payment_tokens)
+0004.637 () Search and replacing table: wp_woocommerce_payment_tokens: rows: 0
+0004.637 () Processing table (MyISAM): owjo_woocommerce_sessions - will restore as: ct_woocommerce_sessions
+0004.653 () Atomic restore: dropping original table (wp_woocommerce_sessions)
+0004.657 () Atomic restore: renaming new table (ct_woocommerce_sessions) to final table name (wp_woocommerce_sessions)
+0004.664 () Skipping this table: data in this table (wp_woocommerce_sessions) should not be search/replaced
+0004.664 () Processing table (MyISAM): owjo_woocommerce_shipping_zone_locations - will restore as: ct_woocommerce_shipping_zone_locations
+0004.679 () Atomic restore: dropping original table (wp_woocommerce_shipping_zone_locations)
+0004.684 () Database queries processed: 150 in 4.63 seconds
+0004.684 () Atomic restore: renaming new table (ct_woocommerce_shipping_zone_locations) to final table name (wp_woocommerce_shipping_zone_locations)
+0004.693 () Search and replacing table: wp_woocommerce_shipping_zone_locations: rows: 0
+0004.694 () Processing table (MyISAM): owjo_woocommerce_shipping_zone_methods - will restore as: ct_woocommerce_shipping_zone_methods
+0004.710 () Atomic restore: dropping original table (wp_woocommerce_shipping_zone_methods)
+0004.715 () Atomic restore: renaming new table (ct_woocommerce_shipping_zone_methods) to final table name (wp_woocommerce_shipping_zone_methods)
+0004.725 () Search and replacing table: wp_woocommerce_shipping_zone_methods: rows: 0
+0004.725 () Processing table (MyISAM): owjo_woocommerce_shipping_zones - will restore as: ct_woocommerce_shipping_zones
+0004.739 () Atomic restore: dropping original table (wp_woocommerce_shipping_zones)
+0004.744 () Atomic restore: renaming new table (ct_woocommerce_shipping_zones) to final table name (wp_woocommerce_shipping_zones)
+0004.755 () Search and replacing table: wp_woocommerce_shipping_zones: rows: 0
+0004.755 () Processing table (MyISAM): owjo_woocommerce_tax_rate_locations - will restore as: ct_woocommerce_tax_rate_locations
+0004.768 () Atomic restore: dropping original table (wp_woocommerce_tax_rate_locations)
+0004.774 () Atomic restore: renaming new table (ct_woocommerce_tax_rate_locations) to final table name (wp_woocommerce_tax_rate_locations)
+0004.788 () Search and replacing table: wp_woocommerce_tax_rate_locations: rows: 0
+0004.788 () Processing table (MyISAM): owjo_woocommerce_tax_rates - will restore as: ct_woocommerce_tax_rates
+0004.804 () Atomic restore: dropping original table (wp_woocommerce_tax_rates)
+0004.810 () Atomic restore: renaming new table (ct_woocommerce_tax_rates) to final table name (wp_woocommerce_tax_rates)
+0004.825 () Search and replacing table: wp_woocommerce_tax_rates: rows: 0
+0004.825 () Processing table (MyISAM): owjo_wpfm_backup - will restore as: ct_wpfm_backup
+0004.838 () Atomic restore: dropping original table (wp_wpfm_backup)
+0004.843 () Atomic restore: renaming new table (ct_wpfm_backup) to final table name (wp_wpfm_backup)
+0004.853 () Search and replacing table: wp_wpfm_backup: rows: 0
+0004.853 () Processing table (InnoDB): owjo_wpmailsmtp_debug_events - will restore as: ct_wpmailsmtp_debug_events
+0004.881 () Atomic restore: dropping original table (wp_wpmailsmtp_debug_events)
+0004.897 () Atomic restore: renaming new table (ct_wpmailsmtp_debug_events) to final table name (wp_wpmailsmtp_debug_events)
+0004.914 () Search and replacing table: wp_wpmailsmtp_debug_events: rows: 0
+0004.914 () Processing table (InnoDB): owjo_wpmailsmtp_tasks_meta - will restore as: ct_wpmailsmtp_tasks_meta
+0004.938 () Skipped execution of SQL statement (unwanted or internally handled type=18): /*!40101 SET SQL_MODE=@OLD_SQL_MODE */;
+0004.941 () Unlocking database and leaving maintenance mode
+0004.941 () Disabling Maintenance mode&#8230;
+0004.941 () Atomic restore: dropping original table (wp_wpmailsmtp_tasks_meta)
+0004.955 () Atomic restore: renaming new table (ct_wpmailsmtp_tasks_meta) to final table name (wp_wpmailsmtp_tasks_meta)
+0004.971 () Search and replacing table: wp_wpmailsmtp_tasks_meta: rows: 0
+0004.971 () Finished: lines processed: 166 in 4.92 seconds
+0004.971 () Cleaning up rubbish...
+0004.972 () Begin search and replace (updraftplus_restored_db)
+0004.972 () [Database-replace-site-url] Database: search and replace site URL
+0004.973 () Database search and replace: replace https://www.gyaonline.com in backup dump with http://gya.local
+0004.973 () Database search and replace: replace http://www.gyaonline.com in backup dump with http://gya.local
+0004.973 () Database search and replace: replace http://gyaonline.com in backup dump with http://gya.local
+0004.973 () Database search and replace: replace https://gyaonline.com in backup dump with http://gya.local
+0004.973 () Database search and replace: replace /home/gyaonlin/public_html in backup dump with C:\Users\Usuario\Local Sites\gya\app\public
+0004.974 () Search and replacing table: wp_actionscheduler_actions: already done
+0004.975 () Search and replacing table: wp_actionscheduler_claims: already done
+0004.975 () Search and replacing table: wp_actionscheduler_groups: already done
+0004.975 () Search and replacing table: wp_actionscheduler_logs: already done
+0004.975 () Search and replacing table: wp_commentmeta: already done
+0004.975 () Search and replacing table: wp_comments: already done
+0004.975 () Search and replacing table: wp_e_events: already done
+0004.976 () Search and replacing table: wp_imunify_bot_blocks: already done
+0004.976 () Search and replacing table: wp_imunify_bot_blocks_active: already done
+0004.976 () Search and replacing table: wp_imunify_bot_hourly: already done
+0004.976 () Search and replacing table: wp_imunify_bot_hourly_ip: already done
+0004.976 () Search and replacing table: wp_imunify_bot_rl: already done
+0004.976 () Search and replacing table: wp_imunify_bot_violations: already done
+0004.976 () Search and replacing table: wp_links: already done
+0004.977 () Search and replacing table: wp_options: already done
+0004.977 () Search and replacing table: wp_postmeta: already done
+0004.977 () Search and replacing table: wp_posts: already done
+0004.977 () Search and replacing table: wp_rank_math_internal_links: already done
+0004.977 () Search and replacing table: wp_rank_math_internal_meta: already done
+0004.977 () Search and replacing table: wp_snippets: already done
+0004.978 () Search and replacing table: wp_term_relationships: already done
+0004.978 () Search and replacing table: wp_term_taxonomy: already done
+0004.978 () Search and replacing table: wp_termmeta: already done
+0004.978 () Search and replacing table: wp_terms: already done
+0004.978 () Search and replacing table: wp_usermeta: already done
+0004.978 () Search and replacing table: wp_users: already done
+0004.978 () Search and replacing table: wp_wc_admin_note_actions: already done
+0004.979 () Search and replacing table: wp_wc_admin_notes: already done
+0004.979 () Search and replacing table: wp_wc_category_lookup: already done
+0004.979 () Search and replacing table: wp_wc_customer_lookup: already done
+0004.979 () Search and replacing table: wp_wc_download_log: already done
+0004.979 () Search and replacing table: wp_wc_email_unsubscribes: already done
+0004.980 () Search and replacing table: wp_wc_order_addresses: already done
+0004.980 () Search and replacing table: wp_wc_order_coupon_lookup: already done
+0004.980 () Search and replacing table: wp_wc_order_operational_data: already done
+0004.980 () Search and replacing table: wp_wc_order_product_lookup: already done
+0004.981 () Search and replacing table: wp_wc_order_stats: already done
+0004.981 () Search and replacing table: wp_wc_order_tax_lookup: already done
+0004.981 () Search and replacing table: wp_wc_orders: already done
+0004.981 () Search and replacing table: wp_wc_orders_meta: already done
+0004.981 () Search and replacing table: wp_wc_product_attributes_lookup: already done
+0004.981 () Search and replacing table: wp_wc_product_download_directories: already done
+0004.982 () Search and replacing table: wp_wc_product_meta_lookup: already done
+0004.982 () Search and replacing table: wp_wc_rate_limits: already done
+0004.982 () Search and replacing table: wp_wc_reserved_stock: already done
+0004.982 () Search and replacing table: wp_wc_tax_rate_classes: already done
+0004.982 () Search and replacing table: wp_wc_webhooks: already done
+0004.982 () Search and replacing table: wp_woocommerce_api_keys: already done
+0004.983 () Search and replacing table: wp_woocommerce_attribute_taxonomies: already done
+0004.983 () Search and replacing table: wp_woocommerce_downloadable_product_permissions: already done
+0004.983 () Search and replacing table: wp_woocommerce_log: already done
+0004.983 () Search and replacing table: wp_woocommerce_order_itemmeta: already done
+0004.984 () Search and replacing table: wp_woocommerce_order_items: already done
+0004.984 () Search and replacing table: wp_woocommerce_payment_tokenmeta: already done
+0004.984 () Search and replacing table: wp_woocommerce_payment_tokens: already done
+0004.984 () Search and replacing table: wp_woocommerce_sessions: already done
+0004.984 () Search and replacing table: wp_woocommerce_shipping_zone_locations: already done
+0004.984 () Search and replacing table: wp_woocommerce_shipping_zone_methods: already done
+0004.985 () Search and replacing table: wp_woocommerce_shipping_zones: already done
+0004.985 () Search and replacing table: wp_woocommerce_tax_rate_locations: already done
+0004.985 () Search and replacing table: wp_woocommerce_tax_rates: already done
+0004.985 () Search and replacing table: wp_wpfm_backup: already done
+0004.985 () Search and replacing table: wp_wpmailsmtp_debug_events: already done
+0004.985 () Search and replacing table: wp_wpmailsmtp_tasks_meta: already done
+0005.011 () Entity: plugins
+0005.011 () restore_backup(backup_file=backup_2026-11-30-2207_GampA_Consultora_Fiscal_L_d71664c879f2-plugins.zip, type=plugins, info=a:3:{s:4:"path";s:62:"C:\Users\Usuario\Local Sites\gya\app\public/wp-content/plugins";s:11:"description";s:7:"Plugins";s:20:"singular_description";s:6:"Plugin";}, last_one=)
+0005.012 () Unpacking backup... (backup_2026-11-30-2207_GampA_Consultora_Fiscal_L_d71664c879f2-plugins.zip, 22.1 MB)
+0005.013 () Unzipping backup_2026-11-30-2207_GampA_Consultora_Fiscal_L_d71664c879f2-plugins.zip to C:/Users/Usuario/Local Sites/gya/app/public/wp-content/upgrade/7451930a/ using UpdraftPlus_ZipArchive, starting index 0
+0005.649 () Unzip progress: 1002 out of 5302 files (4.8 MB, plugins/advanced-custom-fields/includes/admin/views/acf-field-group/conditional-logic.php)
+0007.553 () Unzip progress: 2003 out of 5302 files (31.4 MB, plugins/code-snippets/vendor/typisttech/imposter-plugin/src/AutoloadMerger.php)
+0009.465 () Unzip progress: 3004 out of 5302 files (39.6 MB, plugins/seo-by-rank-math/includes/modules/analytics/class-ajax.php)
+0011.525 () Unzip progress: 4005 out of 5302 files (46.8 MB, plugins/updraftplus/images/notices/sale_20_24.png)
+0014.023 () Unzip progress: 5006 out of 5302 files (65.8 MB, plugins/updraftplus/vendor/rackspace/php-opencloud/lib/OpenCloud/Identity/Resource/Token.php)
+0014.569 () Unzip progress: 5302 out of 5302 files (69.4 MB, plugins/index.php)
+0014.573 () Moving old data: filesystem method / updraft_dir is potentially possible
+0014.574 () Moving old data: can potentially use wp_filesystem method / -old
+0014.574 () Moving old data out of the way...
+0015.226 () Top-level entities being moved: advanced-custom-fields, code-snippets, index.php, polylang, seo-by-rank-math, updraftplus
+0015.242 () Moving unpacked backup into place...
+0016.351 () Top-level entities being moved: advanced-custom-fields, code-snippets, index.php, polylang, seo-by-rank-math, updraftplus
+0016.363 () [Updraftplus] There was an error when performing the move operation by renaming or copying C:/Users/Usuario/Local Sites/gya/app/public/wp-content/upgrade/7451930a/plugins/seo-by-rank-math to C:/Users/Usuario/Local Sites/gya/app/public/wp-content/plugins/seo-by-rank-math: will attempt a recursive copy instead.
+0017.613 () [Updraftplus] There was an error when performing the move operation by renaming or copying C:/Users/Usuario/Local Sites/gya/app/public/wp-content/upgrade/7451930a/plugins/updraftplus to C:/Users/Usuario/Local Sites/gya/app/public/wp-content/plugins/updraftplus: will attempt a recursive copy instead.
+0018.968 () Cleaning up rubbish...
+0018.992 () Entity: themes
+0018.992 () restore_backup(backup_file=backup_2026-11-30-2207_GampA_Consultora_Fiscal_L_d71664c879f2-themes.zip, type=themes, info=a:3:{s:4:"path";s:61:"C:\Users\Usuario\Local Sites\gya\app\public/wp-content/themes";s:11:"description";s:6:"Themes";s:20:"singular_description";s:5:"Theme";}, last_one=1)
+0018.994 () Unpacking backup... (backup_2026-11-30-2207_GampA_Consultora_Fiscal_L_d71664c879f2-themes.zip, 3.2 MB)
+0018.996 () Unzipping backup_2026-11-30-2207_GampA_Consultora_Fiscal_L_d71664c879f2-themes.zip to C:/Users/Usuario/Local Sites/gya/app/public/wp-content/upgrade/84467c32/ using UpdraftPlus_ZipArchive, starting index 0
+0019.337 () Unzip progress: 134 out of 134 files (3.9 MB, themes/index.php)
+0019.338 () Moving old data: filesystem method / updraft_dir is potentially possible
+0019.339 () Moving old data: can potentially use wp_filesystem method / -old
+0019.339 () Moving old data out of the way...
+0019.386 () Top-level entities being moved: gya, index.php
+0019.389 () Moving unpacked backup into place...
+0019.409 () Top-level entities being moved: gya, index.php
+0019.412 () Cleaning up rubbish...
+0020.101 () Restore successful!
+0020.101 () Restore successful
